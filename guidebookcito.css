@@ -583,3 +583,20 @@
     padding-left: 24px;
   }
 }
+/* Mantener imágenes de 200x200 nítidas y flotantes (sticky) */
+#mtn-grupos grupo contenido,
+#mtn-informacion curiosidad {
+  align-items: start;
+}
+
+#mtn-grupos grupo imagen,
+#mtn-informacion curiosidad imagen {
+  width: 200px;
+  height: 200px;
+  min-height: 200px;
+  margin: 22px 0 22px 22px;
+  border: var(--brd);
+  border-radius: var(--brd-r-2);
+  position: sticky;
+  top: 90px;
+}
