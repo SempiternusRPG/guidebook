@@ -1,0 +1,585 @@
+#mtn-informacion {
+  width: 100%;
+  max-width: 1150px;
+  margin: 30px auto 60px;
+  display: grid;
+  grid-template-columns: 230px 1fr;
+  gap: 16px;
+  align-items: start;
+  font-family: var(--fnt-text);
+  color: var(--color-text);
+  box-sizing: border-box;
+}
+
+/* --- MENÚ LATERAL STICKY --- */
+#mtn-botones {
+  position: sticky;
+  top: 85px;
+  background: var(--bckg-1);
+  border: var(--brd);
+  border-radius: var(--brd-r);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-sizing: border-box;
+}
+
+#mtn-botones button {
+  appearance: none;
+  border: var(--brd);
+  border-color: transparent;
+  background: var(--bckg-2);
+  color: var(--ctext);
+  font-family: var(--fnt-text);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  padding: 12px 16px;
+  border-radius: var(--brd-r-2);
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+#mtn-botones button::after {
+  content: "›";
+  font-size: 1.1rem;
+  opacity: 0.35;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+#mtn-botones button:hover {
+  background: var(--bckg-3);
+  color: var(--acc-1);
+  border-color: var(--brd-c);
+}
+
+#mtn-botones button:hover::after {
+  transform: translateX(3px);
+  opacity: 0.8;
+}
+
+#mtn-botones button.btn-activo {
+  background: var(--grd);
+  color: #fafafa;
+  border: var(--brd);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+#mtn-botones button.btn-activo::after {
+  opacity: 1;
+  transform: translateX(3px);
+}
+
+/* --- CONTENEDOR DE PESTAÑAS --- */
+#mtn-contenido {
+  min-width: 0;
+}
+
+#mtn-contenido > div {
+  display: none;
+  flex-direction: column;
+  gap: 16px;
+  animation: mtnFadeIn 0.35s ease;
+}
+
+#mtn-contenido > div.mtn-activo {
+  display: flex;
+}
+
+@keyframes mtnFadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- BANNER PRINCIPAL DE CADA PESTAÑA --- */
+#mtn-informacion .imagen-sem {
+  width: 100%;
+  height: 230px;
+  border-radius: var(--brd-r);
+  border: var(--brd);
+  overflow: hidden;
+  background: var(--bckg-2);
+  position: relative;
+}
+
+#mtn-informacion .imagen-sem img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s ease;
+}
+
+#mtn-informacion .imagen-sem:hover img {
+  transform: scale(1.03);
+}
+
+/* --- BLOQUES DE TEXTO (SECTOR) --- */
+#mtn-informacion sector {
+  display: block;
+  background: var(--bckg-1);
+  border: var(--brd);
+  border-radius: var(--brd-r);
+  padding: 28px 32px;
+  box-sizing: border-box;
+  font-size: 0.92rem;
+  line-height: 165%;
+  text-align: justify;
+  hyphens: auto;
+}
+
+#mtn-informacion texto {
+  display: block;
+}
+
+#mtn-informacion sector b,
+#mtn-informacion curiosidad b {
+  color: var(--acc-1);
+  font-weight: 700;
+}
+
+#mtn-informacion sector u,
+#mtn-informacion curiosidad u {
+  text-decoration: none;
+  border-bottom: 2px solid var(--acc-1);
+  padding-bottom: 1px;
+  font-weight: 700;
+  color: var(--ctext);
+}
+
+#mtn-informacion sector p {
+  margin: 24px 0 0;
+  padding: 12px 18px;
+  background: var(--bckg-2);
+  border: var(--brd);
+  border-radius: var(--brd-r-2);
+  text-align: center;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--acc-1);
+}
+
+/* --- SUBTÍTULOS --- */
+#mtn-informacion subtitle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--fnt-title);
+  font-size: 1.9rem;
+  font-weight: 200;
+  color: var(--acc-1);
+  margin: 0 0 18px;
+  padding-bottom: 10px;
+  border-bottom: var(--brd);
+  line-height: 110%;
+}
+
+#mtn-informacion subt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 26px 0 14px;
+  padding: 8px 14px;
+  background: var(--bckg-2);
+  border: var(--brd);
+  border-left: 4px solid var(--acc-1);
+  border-radius: var(--brd-r-2);
+}
+
+#mtn-informacion subt i {
+  color: var(--acc-1);
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+}
+
+#mtn-informacion subt span {
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--ctext);
+}
+
+/* --- LISTAS --- */
+#mtn-informacion list {
+  display: block;
+  margin: 14px 0;
+  padding: 14px 18px;
+  background: var(--bckg-2);
+  border: var(--brd);
+  border-radius: var(--brd-r-2);
+}
+
+#mtn-informacion list ul {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+#mtn-informacion list ul li {
+  position: relative;
+  padding-left: 18px;
+  line-height: 150%;
+}
+
+#mtn-informacion list ul li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--acc-1);
+}
+
+/* --- TARJETAS DE CURIOSIDADES --- */
+#mtn-informacion curiosidad {
+  display: grid;
+  grid-template-columns: 230px 1fr;
+  background: var(--bckg-1);
+  border: var(--brd);
+  border-radius: var(--brd-r);
+  overflow: hidden;
+}
+
+#mtn-informacion curiosidad:not(:has(imagen)) {
+  grid-template-columns: 1fr;
+}
+
+#mtn-informacion curiosidad imagen {
+  display: block;
+  background-size: cover;
+  background-position: center;
+  min-height: 260px;
+  border-right: var(--brd);
+  background-color: var(--bckg-3);
+}
+
+#mtn-informacion curiosidad contenido {
+  display: block;
+  padding: 26px 30px;
+  box-sizing: border-box;
+  font-size: 0.9rem;
+  line-height: 162%;
+  text-align: justify;
+  hyphens: auto;
+}
+
+/* Bloques de facultades dentro de Educación */
+#mtn-informacion lista {
+  display: block;
+  background: var(--bckg-2);
+  border: var(--brd);
+  border-radius: var(--brd-r-2);
+  padding: 14px 18px;
+  margin-bottom: 10px;
+  font-size: 0.86rem;
+  line-height: 155%;
+}
+
+/* --- RESIDENCIAS (GRILLA DE BARRIOS) --- */
+#mtn-informacion residencias {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin: 20px 0 26px;
+}
+
+#mtn-informacion residencia {
+  display: flex;
+  flex-direction: column;
+  background: var(--bckg-2);
+  border: var(--brd);
+  border-radius: var(--brd-r-2);
+  overflow: hidden;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+#mtn-informacion residencia:hover {
+  transform: translateY(-2px);
+}
+
+#mtn-informacion residencia > span {
+  display: block;
+  background: var(--grd);
+  color: #fafafa;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  padding: 8px 16px;
+  border-bottom: var(--brd);
+}
+
+#mtn-informacion residencia > div {
+  padding: 14px 16px;
+  font-size: 0.84rem;
+  line-height: 155%;
+  text-align: justify;
+  max-height: 210px;
+  overflow-y: auto;
+}
+
+/* --- VIVIENDAS SAMI (TRIBU) --- */
+#mtn-informacion tribu {
+  display: block;
+  background: var(--bckg-2);
+  border: var(--brd);
+  border-left: 4px solid var(--sami);
+  border-radius: var(--brd-r-2);
+  padding: 14px 18px;
+  margin-top: 12px;
+}
+
+#mtn-informacion tribu b {
+  display: block;
+  font-size: 0.78rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--sami);
+  margin-bottom: 4px;
+}
+
+#mtn-informacion tribu span {
+  display: block;
+  font-size: 0.86rem;
+  line-height: 155%;
+}
+
+/* --- CRONOLOGÍA (LÍNEA DE TIEMPO VERTICAL) --- */
+#mtn-cronologia evento {
+  display: block;
+  position: relative;
+  margin-left: 22px;
+  padding-left: 24px;
+  border-left: 2px solid var(--acc-1);
+}
+
+#mtn-cronologia evento::before {
+  content: "";
+  position: absolute;
+  left: -8px;
+  top: 22px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--grd);
+  border: 3px solid var(--bckg-1);
+  box-sizing: border-box;
+}
+
+#mtn-cronologia evento dia {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--bckg-2);
+  border: var(--brd);
+  border-bottom: 0;
+  border-radius: var(--brd-r-2) var(--brd-r-2) 0 0;
+  padding: 14px 20px;
+}
+
+#mtn-cronologia evento nombre {
+  font-family: var(--fnt-title);
+  font-size: 1.55rem;
+  font-weight: 200;
+  color: var(--acc-1);
+  line-height: 110%;
+}
+
+#mtn-cronologia evento fecha {
+  background: var(--grd);
+  color: #fafafa;
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  padding: 4px 12px;
+  border-radius: var(--brd-r);
+  border: var(--brd);
+}
+
+#mtn-cronologia evento descrip {
+  display: block;
+  background: var(--bckg-1);
+  border: var(--brd);
+  border-radius: 0 0 var(--brd-r-2) var(--brd-r-2);
+  padding: 20px 24px;
+  font-size: 0.9rem;
+  line-height: 162%;
+  text-align: justify;
+}
+
+/* --- GRUPOS Y RANGOS --- */
+#mtn-grupos grupo {
+  display: block;
+  background: var(--bckg-1);
+  border: var(--brd);
+  border-top: 4px solid var(--accent);
+  border-radius: var(--brd-r);
+  overflow: hidden;
+}
+
+#mtn-grupos grupo titulo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 24px 6px;
+  font-family: var(--fnt-title);
+  font-size: 2rem;
+  font-weight: 200;
+  color: var(--accent);
+  line-height: 100%;
+}
+
+#mtn-grupos grupo titulo i {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--bckg-2);
+  border: var(--brd);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  color: var(--accent);
+}
+
+#mtn-grupos grupo frase {
+  display: block;
+  padding: 0 24px 16px 74px;
+  font-size: 0.82rem;
+  font-style: italic;
+  color: var(--ctext);
+  opacity: 0.85;
+  border-bottom: var(--brd);
+}
+
+#mtn-grupos grupo contenido {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  align-items: stretch;
+}
+
+#mtn-grupos grupo imagen {
+  display: block;
+  background-size: cover;
+  background-position: center;
+  min-height: 260px;
+  border-right: var(--brd);
+  background-color: var(--bckg-3);
+}
+
+#mtn-grupos grupo texto {
+  padding: 22px 26px;
+  font-size: 0.89rem;
+  line-height: 160%;
+  text-align: justify;
+}
+
+#mtn-grupos grupo list {
+  border-left: 3px solid var(--accent);
+}
+
+#mtn-grupos grupo list ul li::before {
+  background: var(--accent);
+}
+
+#mtn-grupos grupo list ul li b {
+  display: inline-block;
+  background: var(--accent);
+  color: #fafafa;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  padding: 2px 9px;
+  border-radius: 8px;
+  margin-right: 8px;
+  font-weight: 700;
+}
+
+/* --- CAJAS DE CÓDIGO (DOGNE / CORONAS) --- */
+#mtn-informacion dl.codebox {
+  background: var(--bckg-2);
+  border: var(--brd);
+  border-radius: var(--brd-r-2);
+  padding: 12px 16px;
+  margin: 14px 0;
+}
+
+#mtn-informacion dl.codebox dt {
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--acc-1);
+  margin-bottom: 8px;
+  border-bottom: var(--brd);
+  padding-bottom: 6px;
+}
+
+#mtn-informacion dl.codebox code {
+  font-size: 0.8rem;
+  color: var(--ctext);
+  word-break: break-word;
+}
+
+/* --- RESPONSIVE (MÓVILES Y TABLETS) --- */
+@media (max-width: 900px) {
+  #mtn-informacion {
+    grid-template-columns: 1fr;
+  }
+
+  #mtn-botones {
+    position: static;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  #mtn-botones button {
+    flex: 1 1 auto;
+    justify-content: center;
+    padding: 10px 14px;
+  }
+
+  #mtn-botones button::after {
+    display: none;
+  }
+
+  #mtn-informacion curiosidad,
+  #mtn-grupos grupo contenido {
+    grid-template-columns: 1fr;
+  }
+
+  #mtn-informacion curiosidad imagen,
+  #mtn-grupos grupo imagen {
+    height: 180px;
+    min-height: 180px;
+    border-right: 0;
+    border-bottom: var(--brd);
+  }
+
+  #mtn-informacion residencias {
+    grid-template-columns: 1fr;
+  }
+
+  #mtn-grupos grupo frase {
+    padding-left: 24px;
+  }
+}
